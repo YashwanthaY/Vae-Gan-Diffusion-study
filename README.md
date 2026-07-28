@@ -27,7 +27,7 @@ The project also documents every non-obvious bug encountered along the way — i
 
 DDPM outperforms WGAN-GP by roughly **7.7×** on FID and the VAE by roughly **12×**, consistent with what's expected from the generative modeling literature — diffusion models are typically the strongest of the three families on image fidelity, at the cost of slower sampling.
 
-<!-- TODO: add a sample-image grid here, e.g. ![samples](assets/sample_grid.png) -->
+![Model comparison](assets/model_comparison_grid.png)
 
 ---
 
@@ -63,8 +63,8 @@ This is the project's most distinctive result. A **ResNet-18** classifier was tr
 The same conclusion, from a completely different angle: extracting penultimate-layer features from a real-data-trained classifier and projecting real vs. synthetic images into 2D shows **full overlap**, with clustering driven by class identity (planes, cars, birds, etc.), not by real-vs-synthetic origin.
 
 ![t-SNE: real vs corrected synthetic](assets/tsne_corrected_500step.png)
-<!-- TODO: download this image from HF Hub (outputs/phase7/tsne_corrected_500step.png)
-     and commit it to an assets/ folder in this repo so it renders on GitHub -->
+![Model comparison](assets/model_comparison_grid.png)
+![Ddpm Sample](assets/ddpm_sample_grid.png)
 
 ### This wasn't always true
 
@@ -76,9 +76,9 @@ Here's the part that makes this result meaningful rather than a foregone conclus
 | 100%-synthetic downstream accuracy | **21.86%** (barely above 10% random-chance floor) | **57.10%** (≈ matches real-data training) |
 | t-SNE feature space | Fully separate real/synthetic clusters | Fully overlapping |
 
-<!-- TODO: if you still have the original (pre-fix) t-SNE plot image saved anywhere,
-     add it here as a side-by-side comparison. It wasn't found in this session's
-     HF Hub artifacts, so it's omitted for now rather than fabricated. -->
+![Domain Gap](assets/tsne_domain_gap%20(1).png)
+![Per Class](assets/tsne_perclass%20(1).png)
+![Phase7_results](assets/phase7_results.png)
 
 The takeaway: a model can produce images that *look* plausible and still be nearly useless as training data — FID alone wouldn't have caught the severity of this gap as clearly as the downstream accuracy test did. Fixing the underlying bug closed the gap almost completely, and three independent measurements (FID, downstream accuracy, t-SNE) all agree on that conclusion.
 
