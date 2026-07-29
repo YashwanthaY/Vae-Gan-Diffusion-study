@@ -1,0 +1,15 @@
+{
+  "checkpoint": "checkpoints/ddpm_v3_finetune_phase2/ddpm_v3_finetune_phase2_epoch_0099.pt",
+  "cfg_scale": 1.5,
+  "ddim_steps": 250,
+  "fid": 12.767017723672211,
+  "is_mean": 9.416186376192002,
+  "comparison_100_steps": {
+    "fid": 13.62,
+    "is": 9.37
+  },
+  "baseline_v2": {
+    "fid": 11.7,
+    "is": 9.14
+  }
+}

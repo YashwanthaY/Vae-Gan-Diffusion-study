@@ -4,7 +4,7 @@
 
 <!-- TODO: replace with your actual demo link once deployed -->
 🔗 **[Live Demo (HuggingFace Spaces)](#)** — coming soon
-📓 **[Training Notebook (Kaggle)](https://www.kaggle.com/code/yashwanthagastya/vae-gan-diffusion-comparative-study)**
+**Notebook:** [Run on Kaggle](https://www.kaggle.com/code/yashwanthagastya/vae-gan-diffusion-comparative-study) · [View on GitHub](notebooks/vae-gan-diffusion-comparative-study.ipynb)
 🤗 **[Model & Artifact Storage](https://huggingface.co/Yashwantha123/vae-gan-diffusion-study)**
 
 ---
@@ -138,6 +138,15 @@ The 500-step evaluation used a resumable, per-class-checkpointed generation pipe
 - Key libraries: PyTorch, `torch-fidelity` (FID/IS), torchvision, scikit-learn (t-SNE)
 
 **Notebook:** [VAE-GAN-Diffusion-Comparative-Study](https://www.kaggle.com/code/yashwanthagastya/vae-gan-diffusion-comparative-study)
+
+---
+
+## Raw Results
+
+Full evaluation output (not just the summarized tables above) is available in [`outputs/results/`](outputs/results/):
+- `phase5_ddpm_250step_final.json` — 250-DDIM-step FID/IS
+- `phase5_ddpm_500step_corrected_final.json` — final 500-DDIM-step FID/IS (headline result)
+- `phase7_domain_gap_multiseed_final.json` — full 3-seed domain-gap accuracy data
 
 ---
 

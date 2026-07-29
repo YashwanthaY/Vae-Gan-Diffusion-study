@@ -1,0 +1,64 @@
+{
+  "experiment": "phase7_domain_gap_rerun_ddpm500step_corrected_multiseed",
+  "synthetic_source": "500 DDIM steps, corrected schedule, cfg=1.5, epoch_0099 checkpoint",
+  "seeds": [
+    42,
+    123,
+    2024
+  ],
+  "raw_by_seed": {
+    "0pct_synthetic": {
+      "42": 0.5948,
+      "123": 0.5515,
+      "2024": 0.6217
+    },
+    "25pct_synthetic": {
+      "42": 0.6123,
+      "123": 0.6158,
+      "2024": 0.5487
+    },
+    "50pct_synthetic": {
+      "42": 0.614,
+      "123": 0.5756,
+      "2024": 0.5614
+    },
+    "75pct_synthetic": {
+      "42": 0.5712,
+      "123": 0.5994,
+      "2024": 0.601
+    },
+    "100pct_synthetic": {
+      "42": 0.5596,
+      "123": 0.5713,
+      "2024": 0.582
+    }
+  },
+  "summary_mean_std": {
+    "0pct_synthetic": {
+      "mean": 0.5893333333333334,
+      "std": 0.028918544607608163,
+      "n_seeds": 3
+    },
+    "25pct_synthetic": {
+      "mean": 0.5922666666666666,
+      "std": 0.030839404807630276,
+      "n_seeds": 3
+    },
+    "50pct_synthetic": {
+      "mean": 0.5836666666666667,
+      "std": 0.022218510801181562,
+      "n_seeds": 3
+    },
+    "75pct_synthetic": {
+      "mean": 0.5905333333333334,
+      "std": 0.013686327321657742,
+      "n_seeds": 3
+    },
+    "100pct_synthetic": {
+      "mean": 0.5709666666666666,
+      "std": 0.009147798763758527,
+      "n_seeds": 3
+    }
+  },
+  "note": "Multi-seed re-run to get a statistically reliable domain-gap trend (single-run version showed non-monotonic noise)."
+}

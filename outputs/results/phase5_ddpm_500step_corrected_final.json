@@ -1,0 +1,19 @@
+{
+  "model": "ddpm_v3_finetune_phase2_final",
+  "checkpoint": "checkpoints/ddpm_v3_finetune_phase2/ddpm_v3_finetune_phase2_epoch_0099.pt",
+  "cfg_scale": 1.5,
+  "ddim_steps": 500,
+  "fid": 10.031084059899172,
+  "is_mean": 9.436931108170114,
+  "note": "Corrected \u2014 re-merged with class-prefixed unique filenames, fixes prior invalid FID=41.64 from filename-collision bug",
+  "comparison": {
+    "steps_250": {
+      "fid": 12.767017723672211,
+      "is": 9.416186376192002
+    },
+    "steps_100": {
+      "fid": 13.62,
+      "is": 9.37
+    }
+  }
+}
