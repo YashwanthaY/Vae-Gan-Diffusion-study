@@ -4,7 +4,7 @@
 
 <!-- TODO: replace with your actual demo link once deployed -->
 🔗 **[Live Demo (HuggingFace Spaces)](#)** — coming soon
-📓 **[Training Notebooks (Kaggle)](#https://www.kaggle.com/code/yashwanthagastya/vae-gan-diffusion-comparative-study)** 
+📓 **[Training Notebook (Kaggle)](https://www.kaggle.com/code/yashwanthagastya/vae-gan-diffusion-comparative-study)**
 🤗 **[Model & Artifact Storage](https://huggingface.co/Yashwantha123/vae-gan-diffusion-study)**
 
 ---
@@ -28,6 +28,10 @@ The project also documents every non-obvious bug encountered along the way — i
 DDPM outperforms WGAN-GP by roughly **7.7×** on FID and the VAE by roughly **12×**, consistent with what's expected from the generative modeling literature — diffusion models are typically the strongest of the three families on image fidelity, at the cost of slower sampling.
 
 ![Model comparison](assets/model_comparison_grid.png)
+
+*DDPM samples generated one per class, 500 DDIM steps, corrected noise schedule:*
+
+![DDPM class samples](assets/ddpm_sample_grid.png)
 
 ---
 
@@ -58,13 +62,11 @@ This is the project's most distinctive result. A **ResNet-18** classifier was tr
 
 **Reading this table:** every value sits within roughly 2 points of every other value, and the standard deviations are comparable to (or larger than) the gaps between them. In other words — **there is no meaningful degradation** as synthetic data replaces real data. A classifier trained *entirely* on generated images performs almost identically to one trained on real images.
 
-### t-SNE confirmation
+### t-SNE confirmation (corrected model)
 
 The same conclusion, from a completely different angle: extracting penultimate-layer features from a real-data-trained classifier and projecting real vs. synthetic images into 2D shows **full overlap**, with clustering driven by class identity (planes, cars, birds, etc.), not by real-vs-synthetic origin.
 
 ![t-SNE: real vs corrected synthetic](assets/tsne_corrected_500step.png)
-![Model comparison](assets/model_comparison_grid.png)
-![Ddpm Sample](assets/ddpm_sample_grid.png)
 
 ### This wasn't always true
 
@@ -76,9 +78,11 @@ Here's the part that makes this result meaningful rather than a foregone conclus
 | 100%-synthetic downstream accuracy | **21.86%** (barely above 10% random-chance floor) | **57.10%** (≈ matches real-data training) |
 | t-SNE feature space | Fully separate real/synthetic clusters | Fully overlapping |
 
-![Domain Gap](assets/tsne_domain_gap%20(1).png)
-![Per Class](assets/tsne_perclass%20(1).png)
-![Phase7_results](assets/phase7_results.png)
+*Original (pre-fix) domain-gap evidence:*
+
+![Domain gap, pre-fix](assets/tsne_domain_gap.png)
+![Per-class breakdown, pre-fix](assets/tsne_perclass.png)
+![Accuracy vs synthetic %, pre-fix](assets/phase7_results.png)
 
 The takeaway: a model can produce images that *look* plausible and still be nearly useless as training data — FID alone wouldn't have caught the severity of this gap as clearly as the downstream accuracy test did. Fixing the underlying bug closed the gap almost completely, and three independent measurements (FID, downstream accuracy, t-SNE) all agree on that conclusion.
 
@@ -133,12 +137,7 @@ The 500-step evaluation used a resumable, per-class-checkpointed generation pipe
 - Persistent storage: [HuggingFace Hub](https://huggingface.co/Yashwantha123/vae-gan-diffusion-study) (checkpoints, evaluation results, and cached datasets all persist here across Kaggle's session limits)
 - Key libraries: PyTorch, `torch-fidelity` (FID/IS), torchvision, scikit-learn (t-SNE)
 
-**Notebooks:** <!-- TODO: add links once notebooks are organized/published -->
-- `01_vae_training.ipynb`
-- `02_wgan_gp_training.ipynb`
-- `03_ddpm_training_and_fix.ipynb`
-- `04_statistical_significance.ipynb`
-- `05_domain_gap_analysis.ipynb`
+**Notebook:** [VAE-GAN-Diffusion-Comparative-Study](https://www.kaggle.com/code/yashwanthagastya/vae-gan-diffusion-comparative-study)
 
 ---
 
