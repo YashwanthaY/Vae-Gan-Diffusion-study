@@ -74,14 +74,14 @@ class GenResBlock(nn.Module):
     def __init__(self, in_ch, out_ch):
         super().__init__()
         self.main = nn.Sequential(
-            nn.BatchNorm2d(in_ch, track_running_stats=False), nn.ReLU(True),
-            nn.Upsample(scale_factor=2, mode="nearest"),
+            nn.InstanceNorm2d(in_ch, affine=True), nn.ReLU(True),
+            nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False),
             nn.Conv2d(in_ch, out_ch, 3, 1, 1),
-            nn.BatchNorm2d(out_ch, track_running_stats=False), nn.ReLU(True),
+            nn.InstanceNorm2d(out_ch, affine=True), nn.ReLU(True),
             nn.Conv2d(out_ch, out_ch, 3, 1, 1),
         )
         self.skip = nn.Sequential(
-            nn.Upsample(scale_factor=2, mode="nearest"),
+            nn.Upsample(scale_factor=2, mode="bilinear", align_corners=False),
             nn.Conv2d(in_ch, out_ch, 1),
         )
     def forward(self, x): return self.main(x) + self.skip(x)
@@ -98,7 +98,7 @@ class Generator(nn.Module):
             GenResBlock(ch, ch // 2),
         )
         self.out = nn.Sequential(
-            nn.BatchNorm2d(ch // 2, track_running_stats=False), nn.ReLU(True),
+            nn.InstanceNorm2d(ch // 2, affine=True), nn.ReLU(True),
             nn.Conv2d(ch // 2, 3, 3, 1, 1), nn.Tanh(),
         )
         self.ch = ch
