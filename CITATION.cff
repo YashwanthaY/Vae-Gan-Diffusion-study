@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use this software or study results, please cite it using the metadata below."
+title: "A Detailed Parametric Study on VAE, GAN and Diffusion Models for Synthetic Data Generation"
+type: software
+authors:
+  - family-names: "Gouda"
+    given-names: "Ajay M"
+    affiliation: "A. J. Institute of Engineering and Technology (AJIET), Mangaluru - Visvesvaraya Technological University (VTU), Belagavi"
+  - family-names: "Talekar"
+    given-names: "Rohit"
+    affiliation: "A. J. Institute of Engineering and Technology (AJIET), Mangaluru - Visvesvaraya Technological University (VTU), Belagavi"
+  - family-names: "Santosh"
+    given-names: "Sidharth"
+    affiliation: "A. J. Institute of Engineering and Technology (AJIET), Mangaluru - Visvesvaraya Technological University (VTU), Belagavi"
+  - family-names: "Y"
+    given-names: "Yashwantha"
+    affiliation: "A. J. Institute of Engineering and Technology (AJIET), Mangaluru - Visvesvaraya Technological University (VTU), Belagavi"
+date-released: "2026-01-01"
+repository-code: "https://github.com/YashwanthaY/Vae-Gan-Diffusion-study"
+url: "https://vae-gan-diffusion-showcase.vercel.app/"
+keywords:
+  - "generative models"
+  - "variational autoencoder"
+  - "wgan-gp"
+  - "ddpm"
+  - "cifar-10"
+  - "synthetic data"
